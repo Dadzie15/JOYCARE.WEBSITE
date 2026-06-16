@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEOJOY CARE | Modern Ghana E-commerce</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="toast-container" id="toastContainer"></div>
+  <header class="topbar">
+    <div class="container topbar__content">
+      <a href="#home" class="brand">GEOJOY CARE</a>
+      <nav class="nav-links" id="mainNav">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#products">Products</a>
+        <a class="nav-link" href="#categories">Categories</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="nav-link" href="#cart">Cart <span class="badge" id="cartCount">0</span></a>
+        <a class="nav-link" href="#wishlist">Wishlist</a>
+      </nav>
+      <div class="topbar__actions">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☀️</button>
+        <button class="icon-btn nav-toggle" id="mobileNavToggle" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page active" id="homePage">
+      <section class="hero" id="home">
+        <div class="container hero__grid">
+          <div class="hero__text">
+            <span class="eyebrow">Ghanaian lifestyle essentials</span>
+            <h1>GEOJOY CARE: Quality, Culture, Comfort</h1>
+            <p>Shop authentic home essentials, baby care, kitchen gear, fashion, and traditional Kente pieces — all in one modern Ghana-inspired online boutique.</p>
+            <div class="hero__actions">
+              <a class="button button--primary" href="#products">Shop Now</a>
+              <a class="button button--outline" href="#about">Learn More</a>
+            </div>
+          </div>
+          <div class="hero__visual">
+            <div class="hero__card">
+              <div class="promo-pill">Free delivery over ₵300</div>
+              <img src="https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=700&q=80" alt="Shopping promotion" />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="feature-strip">
+        <div class="container feature-grid">
+          <div class="feature-item"><strong>Authentic Ghana Picks</strong><span>Cookware, fashion, décor</span></div>
+          <div class="feature-item"><strong>100% Local Style</strong><span>Modern and colorful</span></div>
+          <div class="feature-item"><strong>Fast Checkout</strong><span>Secure local payments</span></div>
+          <div class="feature-item"><strong>Order Support</strong><span>Responsive customer care</span></div>
+        </div>
+      </section>
+
+      <section class="section" id="newsletter">
+        <div class="container newsletter-card">
+          <div>
+            <span class="eyebrow">Stay connected</span>
+            <h2>Subscribe for offers and new arrivals</h2>
+            <p>Exclusive promos, fresh products, and Ghana-inspired home style delivered right to your inbox.</p>
+          </div>
+          <form id="newsletterForm" class="newsletter-form">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required />
+            <button class="button button--primary" type="submit">Subscribe</button>
+          </form>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="productsPage">
+      <section class="section" id="products">
+        <div class="container section__heading">
+          <span class="eyebrow">Shop the collection</span>
+          <h2>Featured Products</h2>
+          <p>Find the perfect items to elevate your kitchen, home, and family care routine.</p>
+        </div>
+        <div class="product-toolkit">
+          <div class="product-tool">
+            <label for="searchInput">Search products</label>
+            <input id="searchInput" type="search" placeholder="Search by name, description or category" />
+          </div>
+          <div class="product-tool">
+            <label for="categorySelect">Filter category</label>
+            <select id="categorySelect">
+              <option value="all">All Categories</option>
+            </select>
+          </div>
+          <div class="product-tool">
+            <label for="sortSelect">Sort by</label>
+            <select id="sortSelect">
+              <option value="default">Recommended</option>
+              <option value="price-asc">Price low to high</option>
+              <option value="price-desc">Price high to low</option>
+              <option value="rating-desc">Rating</option>
+            </select>
+          </div>
+          <div class="product-tool price-filter">
+            <label for="priceRange">Price max: ₵<span id="priceValue">600</span></label>
+            <input type="range" id="priceRange" min="50" max="1200" step="10" value="1200" />
+          </div>
+        </div>
+        <div class="cards-grid" id="productGrid"></div>
+      </section>
+
+      <section class="section" id="bestSellers">
+        <div class="container section__heading">
+          <span class="eyebrow">Best sellers</span>
+          <h2>Top rated picks</h2>
+        </div>
+        <div class="cards-grid" id="bestsellerGrid"></div>
+      </section>
+    </div>
+
+    <div class="page" id="categoriesPage">
+      <section class="section section--accent" id="categories">
+        <div class="container section__heading">
+          <span class="eyebrow">Explore categories</span>
+          <h2>Shop by category</h2>
+          <p>Browse our curated selection across categories inspired by home, kitchen, parenting and heritage.</p>
+        </div>
+        <div class="category-grid">
+          <article class="category-card" data-category="kitchen">
+            <h3>Kitchen Essentials</h3>
+            <p>Cookware, blenders, rice cookers, utensils and everything you need for meals.</p>
+          </article>
+          <article class="category-card" data-category="baby">
+            <h3>Baby Care</h3>
+            <p>Pampers, wipes, baby products and essentials for everyday comfort.</p>
+          </article>
+          <article class="category-card" data-category="fashion">
+            <h3>Fashion & Fabric</h3>
+            <p>Kente cloth, traditional fabrics, accessories and style pieces.</p>
+          </article>
+          <article class="category-card" data-category="home">
+            <h3>Home Essentials</h3>
+            <p>Cleaning supplies, décor, household products, and premium accessories.</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="aboutPage">
+      <section class="section section--testimonial" id="about">
+        <div class="container testimonial-grid">
+          <div>
+            <span class="eyebrow">About GEOJOY CARE</span>
+            <h2>Built for modern Ghanaian home life.</h2>
+            <p>GEOJOY CARE blends culture and convenience into an e-commerce experience designed for families, cooks, and style seekers who value authenticity and everyday quality.</p>
+            <a class="button button--primary" href="#contact">Contact Us</a>
+          </div>
+          <div class="testimonial-cards">
+            <article class="testimonial-card">
+              <p>"Beautiful products, easy checkout and fast support — I love the traditional fabric collection."</p>
+              <footer><strong>Ama</strong>, satisfied customer</footer>
+            </article>
+            <article class="testimonial-card">
+              <p>"The baby care items arrived on time and the prices are excellent. Great for mums and families."</p>
+              <footer><strong>Kofi</strong>, shopper</footer>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="cartPage">
+      <section class="section" id="cart">
+        <div class="container section__heading">
+          <span class="eyebrow">Your cart</span>
+          <h2>Shopping Cart</h2>
+        </div>
+        <div class="cart-layout">
+          <div id="cartItems"></div>
+          <aside class="cart-summary">
+            <h3>Order summary</h3>
+            <p>Subtotal: <strong>₵<span id="cartSubtotal">0</span></strong></p>
+            <p>Delivery fee: <strong>₵<span id="deliveryFee">20</span></strong></p>
+            <p>Total: <strong>₵<span id="cartTotal">0</span></strong></p>
+            <button class="button button--primary" id="checkoutBtn">Proceed to Checkout</button>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="wishlistPage">
+      <section class="section" id="wishlist">
+        <div class="container section__heading">
+          <span class="eyebrow">Saved favorites</span>
+          <h2>Your Wishlist</h2>
+          <p>Keep track of items you'd love to buy later.</p>
+        </div>
+        <div class="cards-grid" id="wishlistGrid"></div>
+      </section>
+    </div>
+
+    <div class="page" id="adminPage">
+      <section class="section section--admin" id="admin">
+        <div class="container section__heading">
+          <span class="eyebrow">Admin panel</span>
+          <h2>Product manager</h2>
+          <p>Add, edit and delete products directly from the browser.</p>
+        </div>
+        <div class="admin-layout">
+          <form id="productForm" class="admin-form">
+            <div class="form-row">
+              <label>Product Name</label>
+              <input id="productName" required />
+            </div>
+            <div class="form-row">
+              <label>Category</label>
+              <select id="productCategory" required>
+                <option value="kitchen">Kitchen</option>
+                <option value="baby">Baby</option>
+                <option value="fashion">Fashion</option>
+                <option value="home">Home</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Description</label>
+              <textarea id="productDescription" rows="3" required></textarea>
+            </div>
+            <div class="form-row small-row">
+              <label>Price (₵)</label>
+              <input id="productPrice" type="number" min="10" required />
+            </div>
+            <div class="form-row small-row">
+              <label>Rating</label>
+              <input id="productRating" type="number" min="1" max="5" step="0.1" required />
+            </div>
+            <div class="form-row">
+              <label>Image URL</label>
+              <input id="productImage" type="url" placeholder="https://" required />
+            </div>
+            <div class="form-row preview-row">
+              <label>Preview</label>
+              <div class="preview-box" id="imagePreview">Preview will appear here</div>
+            </div>
+            <div class="form-actions">
+              <button class="button button--primary" type="submit" id="saveProductBtn">Add Product</button>
+              <button class="button button--outline" type="button" id="resetFormBtn">Reset</button>
+            </div>
+            <input type="hidden" id="editProductId" />
+          </form>
+          <div class="admin-products" id="adminProducts"></div>
+        </div>
+      </section>
+    </div>
+
+    <div class="page" id="contactPage">
+      <section class="section section--contact" id="contact">
+        <div class="container section__heading">
+          <span class="eyebrow">Get in touch</span>
+          <h2>Contact GEOJOY CARE</h2>
+          <p>Questions, order support, or partnership inquiries — send us a message and we'll respond quickly.</p>
+        </div>
+        <div class="contact-layout">
+          <div class="contact-card">
+            <h3>Customer Support</h3>
+            <p>Email: support@geojoycare.com</p>
+            <p>Phone: +233 24 123 4567</p>
+            <p>Location: Accra, Ghana</p>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <div class="form-row"><input id="contactName" placeholder="Your name" required /></div>
+            <div class="form-row"><input id="contactEmail" type="email" placeholder="Email address" required /></div>
+            <div class="form-row"><textarea id="contactMessage" rows="4" placeholder="Your message" required></textarea></div>
+            <button class="button button--primary" type="submit">Send Message</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <h3>GEOJOY CARE</h3>
+        <p>Modern Ghana-inspired shopping for home, baby, kitchen and fashion essentials.</p>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul>
+          <li><a href="#products">Products</a></li>
+          <li><a href="#categories">Categories</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <p>Email:dadzie145@gmail.com</p>
+        <p>Phone: +233 557 553 878</p>
+      </div>
+    </div>
+    <p class="footer__note">© 2026 GEOJOY CARE. Crafted with love for Ghanaian homes.</p>
+  </footer>
+
+  <div class="modal" id="quickViewModal" aria-hidden="true">
+    <div class="modal__content">
+      <button class="modal__close" id="closeModal" aria-label="Close modal">×</button>
+      <div class="modal__grid">
+        <img id="quickViewImage" alt="Product preview" />
+        <div>
+          <span class="eyebrow" id="quickViewCategory"></span>
+          <h3 id="quickViewTitle"></h3>
+          <p id="quickViewDescription"></p>
+          <p class="product-price">₵<span id="quickViewPrice"></span></p>
+          <p class="product-rating">Rating: <span id="quickViewRating"></span> ⭐</p>
+          <div class="modal-actions">
+            <button class="button button--primary" id="quickAddCart">Add to Cart</button>
+            <button class="button button--outline" id="quickAddWishlist">Wishlist</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
